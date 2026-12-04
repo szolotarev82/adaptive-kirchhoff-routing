@@ -15,7 +15,7 @@ This repository implements a **model-free ("black-box") adaptive Kirchhoff solve
 
 ### Mathematical Formulation & Core Mechanisms
 
-* **Regularized Beckmann Potential:** Instead of $G_i = f_i / M_i^{1/(k-1)}$ (which requires known capacities $C_i$ and creates positive feedback under uncertainty), the controller minimizes a risk-averse regularized potential $\Psi(f) = \sum_i \int_0^{f_i} x^{k-1} M_i(x)\,dx$, leading to a non-degenerate, pure Ohm's law conductance:
+* **Regularized Objective Function ($D_{\text{reg}}$):** Instead of $G_i = f_i / M_i^{1/(k-1)}$ (which requires known capacities $C_i$ and creates positive feedback under uncertainty), the controller minimizes a risk-averse regularized objective $D_{\text{reg}}(f) = \sum_i \int_0^{f_i} x^{k-1} M_i(x)\,dx$, leading to a non-degenerate, pure Ohm's law conductance:
   $$G_i = \frac{1}{\big(M_i\big)^{1/(k - 1)}}$$
   Because $G_i > 0$ strictly everywhere, the graph Laplacian $A \cdot \mathrm{diag}(G) \cdot A^T$ is always non-degenerate, and backup links naturally carry a background probing current without artificial flow-floor hacks.
 * **Non-Parametric Marginal Cost Estimation ($M_i$):** Tracks the baseline propagation floor $\text{MinRTT}_i$ and estimates queueing delay $q_i = \max(0, \hat{d}_i - \text{MinRTT}_i)$. Using the quadratic queueing derivative property ($d'_i \propto q_i^2$), marginal cost is computed dimensionally consistently in milliseconds:
@@ -122,7 +122,7 @@ go run .
 
 * Part 1 (Quadratic Kirchhoff Routing on Data Center Fabrics): [kirchhoff-routing-benchmark](https://github.com/szolotarev82/kirchhoff-clos-te)
 * Part 2 (Generalized Energetic Routing $k \ge 1$ on DAGs): [kirchhoff-dag-routing](https://github.com/szolotarev82/kirchhoff-dag-routing)
-* Theoretical foundation based on Gabriel Kron's *Tensor Analysis of Networks* (1939), Martin Beckmann's variational traffic equilibrium (1956), and S. V. Zolotarev's PhD dissertation (Voronezh State University, 2008).
+* Theoretical foundation based on Gabriel Kron's *Tensor Analysis of Networks* (1939), Martin Beckmann's variational traffic equilibrium (1956), and John Glen Wardrop's network equilibrium principles (1952).
 
 ## License
 
